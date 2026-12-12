@@ -224,7 +224,7 @@ object Calendar2027Data {
             DayOfWeek.SATURDAY -> "09:00 AM - 10:30 AM"
         }
 
-        return DayPanchang(
+        val basePanchang = DayPanchang(
             tithiHi = if (isShukla) tithisShuklaHi[idx15] else tithisKrishnaHi[idx15],
             tithiEn = if (isShukla) tithisShuklaEn[idx15] else tithisKrishnaEn[idx15],
             pakshaHi = if (isShukla) "शुक्ल पक्ष" else "कृष्ण पक्ष",
@@ -238,6 +238,13 @@ object Calendar2027Data {
             rahuKaal = rahuKaal,
             isShukla = isShukla,
             tithiIndex = tithiIndex
+        )
+        val ov = LivePanchangSync.overrides[date]
+        return if (ov == null) basePanchang else basePanchang.copy(
+            tithiHi = ov.tithiHi ?: basePanchang.tithiHi,
+            tithiEn = ov.tithiEn ?: basePanchang.tithiEn,
+            nakshatraHi = ov.nakshatraHi ?: basePanchang.nakshatraHi,
+            nakshatraEn = ov.nakshatraEn ?: basePanchang.nakshatraEn
         )
     }
 

@@ -73,7 +73,16 @@ fun Calendar2027App() {
     var selectedDate by remember { mutableStateOf(LocalDate.of(2027, 1, 1)) }
     var isHindi by remember { mutableStateOf(true) }
     var notesVersion by remember { mutableStateOf(0) }
+    var liveVersion by remember { mutableStateOf(0) }
     var showNoteDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        LivePanchangSync.loadCached(context)
+        liveVersion++
+        LivePanchangSync.fetchInBackground(context) {
+            liveVersion++
+        }
+    }
 
     val getNote: (LocalDate) -> String = { date ->
         // read notesVersion so Compose recomposes on save
