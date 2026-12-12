@@ -44,3 +44,12 @@ jobs:
         with:
           name: calendar-2027-signed-release-apk
           path: app/build/outputs/apk/release/app-release-signed.apk
+
+      - name: Create Public GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: Calendar 2027 v1.0
+          files: app/build/outputs/apk/release/app-release-signed.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
