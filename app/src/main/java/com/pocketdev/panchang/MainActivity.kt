@@ -42,24 +42,24 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// Bright, clean, attractive Saffron & White palette
-private val BrightSaffron = Color(0xFFEF6C00)
-private val DeepOrange = Color(0xFFD84315)
-private val SoftBg = Color(0xFFFFFBF7)
+// Kishore Jantri (Panchang) Printed-Paper Palette
+private val BrightSaffron = Color(0xFFC62828) // Jantri Red
+private val DeepOrange = Color(0xFF111111)    // Jantri Ink Black
+private val SoftBg = Color(0xFFFFFFFF)        // Crisp Paper White
 private val CardWhite = Color(0xFFFFFFFF)
-private val CellBorder = Color(0xFFEAE0D5)
-private val FestivalBg = Color(0xFFFFF0DB)
-private val HolidayRed = Color(0xFFD32F2F)
-private val NoteBlue = Color(0xFF1976D2)
+private val CellBorder = Color(0xFF222222)    // Sharp Black Grid Lines
+private val FestivalBg = Color(0xFFFFF5F5)    // Subtle Red Tint for Holidays
+private val HolidayRed = Color(0xFFC62828)    // Jantri Red for Sundays & Holidays
+private val NoteBlue = Color(0xFF1565C0)
 
 private val weekdayColors = listOf(
-    Color(0xFFD32F2F), // रवि - Bright Red
-    Color(0xFF1976D2), // सोम - Bright Blue
-    Color(0xFFC2185B), // मंगल - Pink/Magenta
-    Color(0xFF2E7D32), // बुध - Bright Green
-    Color(0xFFEF6C00), // गुरु - Bright Orange
-    Color(0xFF7B1FA2), // शुक्र - Purple
-    Color(0xFF37474F)  // शनि - Slate
+    Color(0xFFC62828), // रविवार - Red
+    Color(0xFF111111), // सोमवार - Black
+    Color(0xFF111111), // मंगलवार - Black
+    Color(0xFF111111), // बुधवार - Black
+    Color(0xFF111111), // गुरुवार - Black
+    Color(0xFF111111), // शुक्रवार - Black
+    Color(0xFF111111)  // शनिवार - Black
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
